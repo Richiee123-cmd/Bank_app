@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Luckiest+Guy&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <nav class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img class="logo"
+          src="data:image/jpeg;base64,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"
+          alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
+        My Bank
+      </a>
+
+      <button class="btn btn-outline-primary w-6" type="submit" style="margin-left: 72%;text-decoration: none;"
+        onclick="register()"><i class="fa-solid fa-circle-user fa-fade w-6"></i><span><a href="./register.html"
+            style="text-decoration: none;">Register</a></span></button>
+      <button class="btn btn-outline-primary" type="submit"><i class="fa-solid fa-user fa-beat-fade"
+          onclick="login()"></i><span><a href="login.html" style="text-decoration: none;">Login</a></span></button>
+    </div>
+
+  </nav>
+
+  <div class="row">
+    <div class="col-6">
+      <h1 class="heading">Online Bank</h1>
+      <br><br>
+      <p class="para">Online banking, also known as internet banking, virtual banking, web banking or home
+        banking, is a system
+        that enables customers of a bank or other financial institution to conduct a range of financial
+        transactions through the financial institution's website or mobile app. Since the early 2000s this has
+        become the most common way that customers access their bank accounts.</p>
+      <button id="btnn" class="btn btn-primary">Get Start</button>
+    </div>
+    <div class="col-6">
+      <img src="https://i.pinimg.com/originals/89/67/92/8967925b9d9141e88ced0a9020bdbc5e.gif" alt="">
+    </div>
+
+    <div class="row">
+      <div class="col-6">
+        <img src="https://i.pinimg.com/originals/1b/1e/37/1b1e37721cf248b07ae7ed07966df60b.gif" alt="">
+      </div>
+
+      <div class="col-6">
+        <h2 class="head2">Variety of payment choices</h2>
+        <p class="para2">The very purpose of setting up a business is to make profits. And the whole idea of making
+          profits is
+          possible only if your business offers its customers the ability to make payments. With technological
+          advancements in recent years, online payments have become an inseparable part of the e-commerce
+          industry. And, why wouldn’t they, considering the many benefits that come with online payment
+          features.</p>
+      </div>
+
+    </div>
+    <!-- Footer -->
+    <footer class="text-center text-lg-start bg-body-tertiary text-muted color-primary">
+      <!-- Section: Social media -->
+      <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
+        <!-- Left -->
+        <div class="me-5 d-none d-lg-block">
+          <span>Get connected with us on social networks:</span>
+        </div>
+        <!-- Left -->
+
+        <!-- Right -->
+        <div>
+          <a href="" class="me-4 text-reset">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="" class="me-4 text-reset">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="" class="me-4 text-reset">
+            <i class="fab fa-google"></i>
+          </a>
+          <a href="" class="me-4 text-reset">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="" class="me-4 text-reset">
+            <i class="fab fa-linkedin"></i>
+          </a>
+          <a href="" class="me-4 text-reset">
+            <i class="fab fa-github"></i>
+          </a>
+        </div>
+        <!-- Right -->
+      </section>
+      <!-- Section: Social media -->
+
+      <!-- Section: Links  -->
+      <section class="">
+        <div class="container text-center text-md-start mt-5">
+          <!-- Grid row -->
+          <div class="row mt-3">
+            <!-- Grid column -->
+            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
+              <!-- Content -->
+              <h6 class="text-uppercase fw-bold mb-4">
+                <i class="fas fa-gem me-3"></i>My Bank
+              </h6>
+              <p>
+                Here you can use rows and columns to organize your footer content. Lorem ipsum dolor sit amet,
+                consectetur adipisicing elit.
+              </p>
+            </div>
+            <!-- Grid column -->
+
+            <!-- Grid column -->
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+              <!-- Links -->
+              <h6 class="text-uppercase fw-bold mb-4">
+                Products
+              </h6>
+              <p>
+                <a href="#!" class="text-reset">Services</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Connect with us</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Gallery</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">History</a>
+              </p>
+            </div>
+            <!-- Grid column -->
+
+            <!-- Grid column -->
+            <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
+              <!-- Links -->
+              <h6 class="text-uppercase fw-bold mb-4">
+                Useful links
+              </h6>
+              <p>
+                <a href="#!" class="text-reset">Pricing</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Settings</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Orders</a>
+              </p>
+              <p>
+                <a href="#!" class="text-reset">Help</a>
+              </p>
+            </div>
+            <!-- Grid column -->
+
+            <!-- Grid column -->
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+              <!-- Links -->
+              <h6 class="text-uppercase fw-bold mb-4">Contact</h6>
+              <p><i class="fas fa-home me-3"></i> New York, NY 10012, US</p>
+              <p>
+                <i class="fas fa-envelope me-3"></i>
+                info@example.com
+              </p>
+              <p><i class="fas fa-phone me-3"></i> + 01 234 567 88</p>
+              <p><i class="fas fa-print me-3"></i> + 01 234 567 89</p>
+            </div>
+            <!-- Grid column -->
+          </div>
+          <!-- Grid row -->
+        </div>
+      </section>
+      <!-- Section: Links  -->
+
+      <!-- Copyright -->
+      <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
+        © 2021 Copyright:
+        <a class="text-reset fw-bold" href="https://mdbootstrap.com/">MDBootstrap.com</a>
+      </div>
+      <!-- Copyright -->
+    </footer>
+    <!-- Footer -->
+</body>
+
+</html>

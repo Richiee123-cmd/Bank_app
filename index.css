@@ -1,0 +1,36 @@
+*{
+    margin: 0;
+    top: 0;
+    
+}
+
+
+
+.logo{
+    height: 60px;
+    width: 60px;
+}
+.heading{
+    text-align: center;
+    margin-top: 30px;
+    color: blueviolet;
+}
+
+.para{
+    margin-left: 70px;
+}
+
+#btnn{
+    margin-left: 70px;
+}
+
+.head2{
+    margin-right: 80px;
+    color: blueviolet;
+    text-align: center;
+}
+
+.para2{
+    margin-top: 40px;
+}
+

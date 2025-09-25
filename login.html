@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+  <div class="card shadow-lg border-0 rounded-4" style="max-width: 400px; width: 100%;">
+    <div class="card-body p-4">
+      <h1 class="text-center mb-4">Login</h1>
+
+      <form onsubmit="loginuser(event)">
+        <!-- Account Number -->
+        <div class="mb-3">
+          <input id="accountno" type="number" class="form-control form-control-lg" placeholder="Account Number" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <input id="password" type="password" class="form-control form-control-lg" placeholder="Password" required>
+        </div>
+
+        <!-- Remember Me + Forgot Password -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">Remember Me</label>
+          </div>
+          <a href="#" class="text-decoration-none">Forgot Password?</a>
+        </div>
+
+        <!-- Submit -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary btn-lg">Login</button>
+        </div>
+      </form>
+
+      <!-- Register link -->
+      <p class="text-center mt-3 mb-0">
+        Don’t have an account? <a href="register.html" class="text-decoration-none">Register</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function loginuser(event) {
+      event.preventDefault(); // prevent page reload
+
+      const accountno = document.getElementById('accountno').value;
+      const password = document.getElementById('password').value;
+
+      if (!accountno || !password) {
+        alert("Please enter all fields");
+        return;
+      }
+
+      // Check if account exists
+      if (!localStorage.getItem(accountno)) {
+        alert("Incorrect account number");
+        return;
+      }
+
+      // Get account details
+      const accountDetails = JSON.parse(localStorage.getItem(accountno));
+
+      // Verify password
+      if (password !== accountDetails.password) {
+        alert("Incorrect password");
+        return;
+      }
+
+      // Save current logged-in account (optional)
+      localStorage.setItem("currentUser", accountno);
+
+      alert("Login successful!");
+      window.location = "./deposite.html"; // redirect to deposit page
+    }
+  </script>
+
+</body>
+</html>

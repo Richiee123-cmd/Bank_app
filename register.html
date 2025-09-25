@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center vh-100">
+
+  <div class="card shadow-lg border-0 rounded-4" style="max-width: 500px; width: 100%;">
+    <div class="card-body p-4">
+      <h1 class="text-center mb-4">Registration Form</h1>
+
+      <form onsubmit="registerUser(event)">
+        <!-- Username -->
+        <div class="mb-3">
+          <input id="user" type="text" class="form-control form-control-lg" placeholder="Username" required>
+        </div>
+
+        <!-- Account Number -->
+        <div class="mb-3">
+          <input id="accno" type="number" class="form-control form-control-lg" placeholder="Account Number" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <input id="paswrd" type="password" class="form-control form-control-lg" placeholder="Password" required>
+        </div>
+
+        <!-- Submit -->
+        <div class="d-grid">
+          <button class="btn btn-primary btn-lg" type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function registerUser(event) {
+      event.preventDefault(); // prevent page reload
+
+      const username = document.getElementById('user').value;
+      const accountno = document.getElementById('accno').value;
+      const password = document.getElementById('paswrd').value;
+
+      if (!username || !accountno || !password) {
+        alert("Please fill all the details");
+        return;
+      }
+
+      if (localStorage.getItem(accountno)) {
+        alert("Account number already exists. Please use a different account number.");
+        return;
+      }
+
+      const accountDetails = {
+        username: username,
+        accountno: accountno,
+        password: password,
+        balance: 0  // initial balance
+      };
+
+      localStorage.setItem(accountno, JSON.stringify(accountDetails));
+
+      alert("Registration completed successfully!");
+      window.location = "./login.html";
+    }
+  </script>
+
+</body>
+</html>
